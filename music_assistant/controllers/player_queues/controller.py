@@ -1468,10 +1468,12 @@ class PlayerQueuesController(QueueLoaderMixin, PlaybackTrackerMixin, StreamFeede
         )
         if queue_item.media_item:
             media.title = queue_item.media_item.name
+            media.version = getattr(queue_item.media_item, "version", None) or None
             media.artist = getattr(queue_item.media_item, "artist_str", "")
             media.album = (
                 album.name if (album := getattr(queue_item.media_item, "album", None)) else ""
             )
+            media.album_artist = getattr(album, "artist_str", None) or None
             if queue_item.image:
                 # the image format needs to be 512x512 jpeg for maximum compatibility with players
                 # we prefer the imageproxy on the streamserver here because this request is sent
